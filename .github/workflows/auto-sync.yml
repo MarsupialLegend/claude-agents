@@ -1,0 +1,40 @@
+﻿name: Auto Sync to GitHub
+
+on:
+  schedule:
+    # Run every hour
+    - cron: '0 * * * *'
+  workflow_dispatch:
+    # Allow manual trigger
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          
+      - name: Configure Git
+        run: |
+          git config user.name "Auto Sync Bot"
+          git config user.email "autosync@github.com"
+          
+      - name: Check for changes
+        id: changes
+        run: |
+          git fetch origin
+          if [[ $(git rev-list HEAD...origin/main --count) -eq 0 ]]; then
+            echo "No changes detected"
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "Changes detected"
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          fi
+          
+      - name: Sync changes
+        if: steps.changes.outputs.has_changes == 'true'
+        run: |
+          git pull origin main
+          git push origin main
