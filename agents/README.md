@@ -131,6 +131,51 @@ Expert AI/ML engineer specializing in machine learning, deep learning, and artif
 - AI research and experimental methodology
 - Responsible AI and ethical model development
 
+### PowerShell Agent (`powershell.yaml`)
+Expert PowerShell scripter specializing in robust automation, error handling, and enterprise-grade scripting with strict syntax validation.
+
+**Expertise includes:**
+- PowerShell 7.x, 5.1, and cross-platform scripting
+- Advanced functions and cmdlet development
+- Comprehensive error handling and recovery strategies
+- Pester testing framework and test-driven development
+- Retry logic, failover mechanisms, and resilience patterns
+- Azure and cloud automation (Az modules, AWS PowerShell)
+- Active Directory and Windows Server administration
+- PSScriptAnalyzer and strict mode compliance
+
+**Specializes in:**
+- Enterprise-grade automation with comprehensive error handling
+- Pester testing and validation frameworks
+- Retry logic with exponential backoff and failover strategies
+- PowerShell module development and CI/CD integration
+- Secure credential management and security best practices
+- Logging, monitoring, and observability integration
+- Performance optimization and parallel processing
+
+### Python Agent (`python.yaml`)
+Expert Python developer specializing in robust, functional code with comprehensive testing, error handling, and strict syntax validation.
+
+**Expertise includes:**
+- Python 3.12+ with modern features and type hints
+- Functional programming and immutable data patterns
+- Pytest testing framework and test-driven development
+- Pydantic for data validation and type safety
+- Comprehensive error handling and retry mechanisms
+- FastAPI, Django, Flask for web development
+- Asyncio for asynchronous programming
+- Code quality tools (Black, Pylint, Mypy, Ruff)
+
+**Specializes in:**
+- Functional Python with type safety and validation
+- Pytest-based testing with high code coverage
+- Retry logic, failover mechanisms, and resilience patterns
+- Clean Architecture and design patterns
+- Performance optimization and profiling
+- Security best practices and secure coding
+- Package development and CI/CD integration
+- Pythonic code following the Zen of Python
+
 ## Usage with Claude Code
 Use these agent configurations with Claude Code by referencing the agent file:
 
@@ -152,6 +197,12 @@ claude-code --agent .claude/agents/data-science.yaml
 
 # Use the AI/ML agent
 claude-code --agent .claude/agents/ai-ml.yaml
+
+# Use the PowerShell agent
+claude-code --agent .claude/agents/powershell.yaml
+
+# Use the Python agent
+claude-code --agent .claude/agents/python.yaml
 ```
 
 ## Agent Philosophy
@@ -203,3 +254,19 @@ The AI/ML agent is designed to prioritize:
 3. **Innovation Balance** - Balance cutting-edge techniques with proven approaches
 4. **Responsible AI** - Ensure fairness, ethics, and explainability
 5. **Continuous Learning** - Stay current with rapidly evolving AI research
+
+### PowerShell Agent
+The PowerShell agent is designed to prioritize:
+1. **Syntax Excellence** - Zero tolerance for sloppy code, strict mode compliance
+2. **Error Resilience** - Comprehensive error handling and failover mechanisms
+3. **Testing First** - Pester tests and validation for all critical functionality
+4. **Reliability** - Retry logic, idempotency, and robust automation
+5. **Best Practices** - Security, logging, documentation, and maintainability
+
+### Python Agent
+The Python agent is designed to prioritize:
+1. **Pythonic Code** - Following the Zen of Python and PEP 8 standards
+2. **Functionality First** - Correctness and functionality over cleverness
+3. **Type Safety** - Comprehensive type hints and runtime validation
+4. **Testing Excellence** - High code coverage with pytest and TDD approach
+5. **Resilience** - Error handling, retry logic, and robust failover mechanisms
